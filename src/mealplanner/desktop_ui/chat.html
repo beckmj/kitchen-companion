@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meal Planner</title>
+  <link rel="stylesheet" href="chat.css">
+  <script src="chat.js" defer></script>
+  <script src="recipes.js" defer></script>
+  <script src="current-plan.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><span>Meal Planner<small>YOUR KITCHEN COMPANION</small></span></div>
+    <button id="reset" type="button" disabled><span aria-hidden="true">+</span> New chat</button>
+  </header>
+  <nav class="tabs" aria-label="Sections">
+    <button id="chat-tab" type="button" class="active" aria-current="page">Chat</button>
+    <button id="plan-tab" type="button">Current Plan</button>
+    <button id="recipes-tab" type="button">Recipes</button>
+  </nav>
+  <main>
+    <div class="chat-shell" id="chat-panel">
+      <div class="heading">
+        <div class="eyebrow">YOUR PERSONAL MEAL PLANNER</div>
+        <h1>Good food starts here<span>.</span></h1>
+        <p>Let's take the guesswork out of mealtime.</p>
+      </div>
+      <section class="conversation" aria-label="Conversation">
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions">
+          <article class="message assistant">
+            <span class="avatar" aria-hidden="true">M</span>
+            <div><span class="label">MEAL PLANNER</span>
+              <div class="bubble">Hi! I'm here to help you plan delicious meals, make a grocery list, or manage your recipes. What are we cooking up today?</div>
+            </div>
+          </article>
+        </div>
+        <div id="suggestions" class="suggestions" aria-label="Suggested prompts">
+          <button type="button" data-prompt="Create a 5-day dinner plan for my family." disabled><span>01</span> Plan my week</button>
+          <button type="button" data-prompt="Suggest some quick and easy dinners." disabled><span>02</span> Quick dinner ideas</button>
+          <button type="button" data-prompt="Show me my saved recipes." disabled><span>03</span> My saved recipes</button>
+        </div>
+        <p id="status" class="status" role="status">Starting Meal Planner...</p>
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="message">Your message</label>
+          <textarea id="message" rows="1" maxlength="4000" placeholder="Ask me anything about mealtime..." required disabled></textarea>
+          <button id="send" type="submit" aria-label="Send message" disabled><span aria-hidden="true">↑</span></button>
+        </form>
+        <div class="note">ENTER TO SEND · SHIFT + ENTER FOR A NEW LINE</div>
+      </section>
+    </div>
+    <section class="plan-shell" id="plan-panel" aria-labelledby="plan-heading" hidden>
+      <div class="recipe-header">
+        <div><div class="eyebrow">YOUR WEEK AT A GLANCE</div><h2 id="plan-heading">Current plan<span>.</span></h2>
+        <p>Meals and your grocery checklist, all in one place.</p></div>
+      </div>
+      <p id="plan-status" class="recipe-status" role="status">Starting Meal Planner...</p>
+      <div id="plan-content" hidden>
+        <div class="plan-table-wrap">
+          <table class="plan-table">
+            <thead><tr><th scope="col">Day</th><th scope="col">Meal name</th><th scope="col">Recipe source</th></tr></thead>
+            <tbody id="plan-meals"></tbody>
+          </table>
+        </div>
+      </div>
+      <section class="grocery-section" id="grocery-section" aria-labelledby="grocery-heading" hidden>
+        <h3 id="grocery-heading">Grocery list</h3>
+        <form id="grocery-form" class="grocery-form">
+          <label>Item<input id="grocery-name" type="text" maxlength="100" placeholder="Add an item, e.g. paper towels" required></label>
+          <label>Qty<input id="grocery-quantity" type="number" min="0.01" step="any" value="1" required></label>
+          <label>Unit<input id="grocery-unit" type="text" maxlength="30" placeholder="optional"></label>
+          <button class="primary-button" type="submit">Add</button>
+        </form>
+        <div id="grocery-warnings"></div>
+        <div id="grocery-list"></div>
+      </section>
+    </section>
+    <section class="recipes-shell" id="recipes-panel" aria-labelledby="recipes-heading" hidden>
+      <div class="recipe-header">
+        <div><div class="eyebrow">YOUR COLLECTION</div><h2 id="recipes-heading">Recipe box<span>.</span></h2>
+        <p>Find, add, and manage your recipes directly.</p></div>
+        <button id="open-add" class="primary-button" type="button" disabled>+ Add recipe</button>
+      </div>
+      <form id="search-form" class="search-form">
+        <label>Search<input id="search" type="search" placeholder="Name or description"></label>
+        <label>Minimum rating<select id="min-rating"><option value="0">Any rating</option><option value="1">1+ stars</option><option value="2">2+ stars</option><option value="3">3+ stars</option><option value="4">4+ stars</option><option value="5">5 stars</option></select></label>
+        <label>Max prep time (min)<input id="max-prep" type="number" min="0" step="1" placeholder="Any"></label>
+        <button class="primary-button" type="submit" disabled>Search</button>
+      </form>
+      <p id="recipe-status" class="recipe-status" role="status">Starting Meal Planner...</p>
+      <div id="recipe-list" class="recipe-list"></div>
+      <div class="pagination"><button id="previous-page" type="button" disabled>Previous</button><span id="page-label"></span><button id="next-page" type="button" disabled>Next</button></div>
+      <dialog id="add-dialog">
+        <form id="add-form">
+          <div class="dialog-heading"><h3>Add a recipe</h3><button type="button" id="close-add" aria-label="Close">×</button></div>
+          <label>Name <input name="name" required maxlength="200"></label>
+          <label>Description <textarea name="description" rows="2"></textarea></label>
+          <div class="form-grid">
+            <label>Prep time (minutes) <input name="prep_time_minutes" type="number" min="0" step="1" required></label>
+            <label>Source <input name="source" placeholder="Manual entry or URL"></label>
+          </div>
+          <fieldset><legend>Ingredients</legend><div id="ingredients"></div><button id="add-ingredient" type="button">+ Add ingredient</button></fieldset>
+          <p id="add-status" class="recipe-status" role="status"></p>
+          <div class="dialog-actions"><button type="button" id="cancel-add">Cancel</button><button type="submit" class="primary-button">Save recipe</button></div>
+        </form>
+      </dialog>
+      <dialog id="delete-dialog">
+        <div class="dialog-heading"><h3>Delete recipe?</h3></div>
+        <p id="delete-message"></p>
+        <p id="delete-status" class="recipe-status" role="status"></p>
+        <div class="dialog-actions"><button type="button" id="cancel-delete">Cancel</button><button type="button" id="confirm-delete" class="danger-button">Delete recipe</button></div>
+      </dialog>
+    </section>
+  </main>
+  <footer>THOUGHTFUL MEALS, MADE SIMPLE.</footer>
+</body>
+</html>

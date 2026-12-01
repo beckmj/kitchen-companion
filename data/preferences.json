@@ -1,0 +1,20 @@
+{
+  "family_size": 4,
+  "dietary_restrictions": [],
+  "allergies": ["None"],
+  "dislikes": ["olives", "liver"],
+  "max_prep_time_minutes": 45,
+  "pantry_staples": [
+    "rice", 
+    "pasta", 
+    "canned beans", 
+    "eggs", 
+    "milk",
+    "flour",
+    "olive oil",
+    "butter",
+    "spices",
+    "salad greens"
+  ],
+   "favorite_sites": ["allrecipes.com", "smittenkitchen.com", "loveandlemons.com"]
+}
